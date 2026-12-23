@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B2545">
+  <title>Blue Airlines · Dispatch &amp; Operations Hub</title>
+  <!-- All paths are relative so the site works at https://<user>.github.io/<repo>/ -->
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="./assets/img/favicon.svg" alt="" width="42" height="42">
+      <div>
+        <h1>BLUE AIRLINES</h1>
+        <p>BLU · PACIFICA · RiverView, Pacifica · 1992–2027, 35 years · Spirit of the Pacific</p>
+      </div>
+    </div>
+    <div class="opsbar">
+      <div class="clock"><span>Sim time (UTC)</span><strong id="simClock">—</strong></div>
+      <label class="sr-only" for="stepHours">Time step</label>
+      <select id="stepHours">
+        <option value="1">+1 h</option>
+        <option value="3" selected>+3 h</option>
+        <option value="8">+8 h</option>
+        <option value="24">+24 h</option>
+      </select>
+      <button id="advanceBtn" class="btn primary">Advance Time</button>
+      <label class="toggle"><input type="checkbox" id="autoStep"> Auto-step (6 s)</label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="dispatch">Dispatch</button>
+    <button role="tab" data-tab="map">Route Map</button>
+    <button role="tab" data-tab="fleet">Fleet &amp; Logbook</button>
+  </nav>
+
+  <main>
+    <section id="tab-dispatch" class="tab"></section>
+    <section id="tab-map" class="tab">
+      <div class="map-layout">
+        <div class="map-wrap">
+          <div id="map" aria-label="Blue Airlines route map"></div>
+          <div class="map-tools">
+            <button class="btn small" data-view="all">Full network</button>
+            <button class="btn small" data-view="americas">Americas</button>
+            <button class="btn small" data-view="west">West Coast</button>
+            <button class="btn small accent" id="clearFilter" hidden>Clear Filter / Show All Routes</button>
+          </div>
+        </div>
+        <aside id="mapInfo" class="panel"></aside>
+      </div>
+    </section>
+    <section id="tab-fleet" class="tab"></section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">This app needs JavaScript.</p></noscript>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./assets/geo/map-data.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
